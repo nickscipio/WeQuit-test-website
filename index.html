@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeQuit — Break Free, Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue:       #1B8DC7;
+      --blue-hover: #1677A8;
+      --blue-dark:  #0F5C85;
+      --blue-50:    #EBF5FB;
+      --blue-100:   #C9E6F5;
+      --yellow:     #FFCC08;
+      --yellow-hov: #F0BE00;
+      --dark:       #0F1923;
+      --gray:       #64748B;
+      --border:     #D4ECF7;
+      --bg-light:   #F4FAFD;
+      --white:      #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 28px rgba(27,141,199,0.1); }
+
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo img { height: 34px; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: white !important;
+      padding: 0.55rem 1.35rem !important;
+      border-radius: 100px;
+      font-weight: 700 !important;
+      font-size: 0.88rem !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--blue-hover) !important; transform: translateY(-1px); }
+    .nav-cta:active { transform: translateY(0) !important; }
+
+    /* ─── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      padding: 7rem 2rem 5rem;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 75% 40%, rgba(27,141,199,0.13) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 45% at 10% 75%, rgba(27,141,199,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 35% at 55% 5%, rgba(255,204,8,0.09) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blue-50); border: 1px solid var(--blue-100);
+      color: var(--blue);
+      padding: 0.38rem 1rem; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 700;
+      margin-bottom: 1.4rem; letter-spacing: 0.02em;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; background: var(--yellow);
+      border-radius: 50%; animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity:1; transform: scale(1); }
+      50%       { opacity:0.6; transform: scale(1.35); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 4.5vw, 4rem);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.035em; margin-bottom: 1.25rem;
+    }
+    .hero-title .yellow-word {
+      background: linear-gradient(130deg, #FFCC08 20%, #FFB300 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-title .blue-word { color: var(--blue); }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--gray); line-height: 1.72;
+      margin-bottom: 2.25rem; max-width: 460px;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 2.75rem;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blue); color: white;
+      padding: 0.9rem 2rem; border-radius: 100px;
+      font-weight: 700; font-size: 0.97rem; text-decoration: none;
+      transition: background 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(27,141,199,0.32), 0 1px 3px rgba(27,141,199,0.18);
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover); transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(27,141,199,0.42), 0 2px 6px rgba(27,141,199,0.2);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-yellow {
+      background: var(--yellow); color: var(--dark);
+      box-shadow: 0 4px 20px rgba(255,204,8,0.38), 0 1px 4px rgba(255,204,8,0.2);
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-hov);
+      box-shadow: 0 8px 30px rgba(255,204,8,0.5);
+    }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--dark);
+      padding: 0.9rem 1.5rem; border-radius: 100px;
+      font-weight: 600; font-size: 0.97rem; text-decoration: none;
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+    .btn-ghost:active { transform: translateY(0); }
+
+    /* Social proof */
+    .hero-social {
+      display: flex; align-items: center; gap: 1.2rem;
+    }
+    .avatar-stack { display: flex; }
+    .avatar-stack img {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2px solid white; margin-left: -9px; object-fit: cover;
+    }
+    .avatar-stack img:first-child { margin-left: 0; }
+    .social-text { font-size: 0.83rem; color: var(--gray); font-weight: 500; }
+    .social-text strong { color: var(--dark); font-weight: 700; }
+
+    /* ─── HERO VISUAL ─────────────────────────── */
+    .hero-visual {
+      position: relative; display: flex;
+      justify-content: center; align-items: center;
+    }
+
+    .phone-wrap {
+      position: relative; width: 100%; max-width: 400px; margin: 0 auto;
+    }
+
+    .phone-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2.25rem;
+      box-shadow:
+        0 2px 4px rgba(27,141,199,0.04),
+        0 10px 36px rgba(27,141,199,0.13),
+        0 36px 72px rgba(27,141,199,0.07);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .app-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.4rem;
+    }
+    .app-greeting { font-size: 0.72rem; color: var(--gray); margin-bottom: 0.15rem; }
+    .app-user { font-weight: 700; font-size: 0.98rem; }
+    .app-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--blue-50); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem;
+    }
+
+    /* Progress ring */
+    .progress-section {
+      background: var(--bg-light); border-radius: 20px;
+      padding: 1.5rem 1.5rem 1.25rem;
+      text-align: center; margin-bottom: 1.2rem;
+    }
+    .ring-wrap {
+      position: relative; width: 110px; height: 110px;
+      margin: 0 auto 0.85rem;
+    }
+    .ring-wrap svg { transform: rotate(-90deg); }
+    .ring-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .ring-days { font-size: 1.75rem; font-weight: 800; color: var(--blue); line-height: 1; }
+    .ring-label { font-size: 0.62rem; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .prog-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .prog-sub   { font-size: 0.75rem; color: var(--gray); }
+
+    /* Stats row */
+    .stats-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.7rem; margin-bottom: 1.1rem;
+    }
+    .stat-mini {
+      background: var(--bg-light); border-radius: 14px;
+      padding: 0.85rem 0.7rem; text-align: center;
+    }
+    .stat-mini-val { font-size: 1.25rem; font-weight: 800; color: var(--blue); line-height: 1; }
+    .stat-mini-lbl { font-size: 0.68rem; color: var(--gray); margin-top: 0.15rem; }
+
+    /* Milestone */
+    .milestone {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: linear-gradient(130deg, #FFCC08, #FFD740);
+      border-radius: 14px; padding: 0.85rem 1rem;
+    }
+    .m-icon { font-size: 1.4rem; }
+    .m-title { font-size: 0.78rem; font-weight: 700; color: #5C4200; }
+    .m-sub   { font-size: 0.68rem; color: rgba(92,66,0,0.7); margin-top: 0.1rem; }
+
+    /* Float cards */
+    .float-card {
+      position: absolute;
+      background: white; border-radius: 14px;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 4px 24px rgba(27,141,199,0.16), 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.6rem;
+      white-space: nowrap; font-size: 0.8rem; font-weight: 600;
+      z-index: 10;
+    }
+    .fc1 { top: -16px; left: -28px; animation: floatA 4s ease-in-out infinite; }
+    .fc2 { bottom: 64px; right: -28px; animation: floatA 4s ease-in-out infinite 1.8s; }
+
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-9px); }
+    }
+
+    .fc-icon {
+      width: 30px; height: 30px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; flex-shrink: 0;
+    }
+    .fc-title { font-size: 0.8rem; font-weight: 700; color: var(--dark); }
+    .fc-sub   { font-size: 0.68rem; color: var(--gray); }
+
+    /* ─── STATS BAR ───────────────────────────── */
+    .stats-bar { background: var(--dark); padding: 2.5rem 2rem; }
+    .stats-bar-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; text-align: center;
+    }
+    .sbar-num {
+      font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 800;
+      color: var(--yellow); line-height: 1;
+      margin-bottom: 0.35rem; letter-spacing: -0.025em;
+    }
+    .sbar-lbl { font-size: 0.84rem; color: rgba(255,255,255,0.55); font-weight: 500; }
+
+    /* ─── SECTIONS ────────────────────────────── */
+    section { padding: 6rem 2rem; }
+    .sec-inner { max-width: 1200px; margin: 0 auto; }
+
+    .sec-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.74rem; font-weight: 700;
+      color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    .sec-label::before {
+      content: ''; display: block; width: 18px; height: 2px; background: var(--yellow);
+    }
+    .sec-title {
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 0.9rem;
+    }
+    .sec-sub {
+      font-size: 1.02rem; color: var(--gray); line-height: 1.72; max-width: 540px;
+    }
+
+    /* ─── FEATURES ────────────────────────────── */
+    .features-bg { background: var(--bg-light); }
+
+    .feat-header {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: end; margin-bottom: 3.5rem;
+    }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+
+    .feat-card {
+      background: white; border-radius: 22px; padding: 1.85rem;
+      border: 1px solid var(--border);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .feat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
+      background: linear-gradient(90deg, var(--blue), var(--yellow));
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .feat-card:hover { transform: translateY(-5px); box-shadow: 0 14px 44px rgba(27,141,199,0.13); }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-card:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    .feat-icon {
+      width: 50px; height: 50px; border-radius: 15px;
+      background: var(--blue-50); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; margin-bottom: 1.1rem;
+    }
+    .feat-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feat-desc  { font-size: 0.86rem; color: var(--gray); line-height: 1.65; }
+
+    /* ─── HOW IT WORKS ────────────────────────── */
+    .how-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step {
+      display: grid; grid-template-columns: 58px 1fr;
+      gap: 1.4rem; position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: ''; position: absolute;
+      left: 28px; top: 60px; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--blue-100), transparent);
+    }
+    .step-num {
+      width: 58px; height: 58px; border-radius: 18px;
+      background: var(--blue); color: white;
+      font-size: 1.15rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; position: relative; z-index: 1;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+    }
+    .step:hover .step-num {
+      transform: scale(1.06);
+      box-shadow: 0 8px 26px rgba(27,141,199,0.38);
+    }
+    .step-body { padding: 0 0 2.4rem; }
+    .step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .step-desc  { font-size: 0.88rem; color: var(--gray); line-height: 1.65; }
+
+    /* Community card */
+    .community-card {
+      background: white; border-radius: 26px; padding: 2.25rem;
+      box-shadow: 0 8px 44px rgba(27,141,199,0.12), 0 2px 8px rgba(27,141,199,0.06);
+      border: 1px solid var(--border);
+    }
+    .comm-head { font-weight: 700; font-size: 0.97rem; margin-bottom: 1.25rem; }
+
+    .feed { display: flex; flex-direction: column; gap: 0.8rem; }
+    .feed-item {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      padding: 0.8rem 0.9rem; background: var(--bg-light);
+      border-radius: 13px;
+      transition: background 0.2s;
+    }
+    .feed-item:hover { background: var(--blue-50); }
+    .feed-av {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.82rem; flex-shrink: 0; color: white;
+    }
+    .feed-body { flex: 1; }
+    .feed-name {
+      font-weight: 600; font-size: 0.82rem; margin-bottom: 0.12rem;
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .streak-badge {
+      font-size: 0.68rem; font-weight: 700; color: var(--blue);
+      background: var(--blue-50); padding: 0.15rem 0.55rem; border-radius: 100px;
+    }
+    .feed-msg    { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+    .feed-react  { font-size: 0.72rem; color: var(--gray); margin-top: 0.35rem; }
+
+    /* ─── TESTIMONIALS ────────────────────────── */
+    .testi-bg { background: var(--dark); }
+    .testi-bg .sec-title { color: white; }
+    .testi-bg .sec-sub   { color: rgba(255,255,255,0.5); }
+    .testi-bg .sec-label { color: var(--yellow); }
+
+    .testi-head { text-align: center; margin-bottom: 3.5rem; }
+    .testi-head .sec-sub { margin: 0 auto; }
+
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px; padding: 1.85rem; position: relative;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s;
+    }
+    .testi-card:hover { transform: translateY(-5px); border-color: rgba(27,141,199,0.45); }
+    .testi-card.feat  { background: var(--blue); border-color: transparent; }
+
+    .stars { color: var(--yellow); font-size: 0.82rem; letter-spacing: 2px; margin-bottom: 0.9rem; }
+    .testi-quote {
+      font-size: 0.92rem; line-height: 1.72;
+      color: rgba(255,255,255,0.82); margin-bottom: 1.4rem; font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .auth-av {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: white; flex-shrink: 0;
+    }
+    .auth-name   { font-weight: 700; font-size: 0.88rem; color: white; }
+    .auth-detail { font-size: 0.74rem; color: rgba(255,255,255,0.45); margin-top: 0.1rem; }
+
+    .feat-badge {
+      position: absolute; top: 1.4rem; right: 1.4rem;
+      background: var(--yellow); color: #5C4200;
+      font-size: 0.68rem; font-weight: 700;
+      padding: 0.22rem 0.6rem; border-radius: 100px;
+    }
+
+    /* ─── CTA ─────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(140deg, var(--blue-dark) 0%, var(--blue) 55%, #2ABDE0 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(255,255,255,0.09) 0%, transparent 45%),
+        radial-gradient(circle at 75% 75%, rgba(255,255,255,0.05) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    /* grain texture */
+    .cta-section::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-title {
+      font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 800; color: white;
+      letter-spacing: -0.035em; margin-bottom: 1rem; line-height: 1.08;
+    }
+    .cta-sub {
+      font-size: 1.07rem; color: rgba(255,255,255,0.72); line-height: 1.65;
+      margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto;
+    }
+    .cta-btns {
+      display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: white; color: var(--blue);
+      padding: 0.9rem 2rem; border-radius: 100px;
+      font-weight: 700; font-size: 0.97rem; text-decoration: none;
+      transition: background 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { background: #F0F8FD; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+    .btn-white:active { transform: translateY(0); }
+
+    .btn-outline-w {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: white; padding: 0.9rem 1.75rem; border-radius: 100px;
+      font-weight: 600; font-size: 0.97rem; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.38);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-outline-w:hover { border-color: white; background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+    .btn-outline-w:active { transform: translateY(0); }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer { background: var(--dark); padding: 4rem 2rem 2rem; }
+    .foot-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .foot-logo img { height: 30px; filter: brightness(0) invert(1); margin-bottom: 1rem; }
+    .foot-tagline  { font-size: 0.85rem; color: rgba(255,255,255,0.44); line-height: 1.65; margin-bottom: 1.5rem; }
+
+    .foot-col-title { color: white; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.9rem; letter-spacing: 0.02em; }
+    .foot-links { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .foot-links a {
+      color: rgba(255,255,255,0.42); text-decoration: none; font-size: 0.83rem;
+      transition: color 0.2s;
+    }
+    .foot-links a:hover { color: rgba(255,255,255,0.8); }
+
+    .foot-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; color: rgba(255,255,255,0.35);
+    }
+    .foot-legal { display: flex; gap: 1.5rem; }
+    .foot-legal a {
+      color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+    .foot-legal a:hover { color: rgba(255,255,255,0.75); }
+
+    /* ─── FADE-IN ANIMATION ───────────────────── */
+    .fi {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fi.show { opacity: 1; transform: translateY(0); }
+    .fi.d1 { transition-delay: 0.1s; }
+    .fi.d2 { transition-delay: 0.2s; }
+    .fi.d3 { transition-delay: 0.3s; }
+    .fi.d4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-inner    { grid-template-columns: 1fr; }
+      .hero-visual   { display: none; }
+      .feat-header   { grid-template-columns: 1fr; gap: 1rem; }
+      .feat-grid     { grid-template-columns: 1fr 1fr; }
+      .how-grid      { grid-template-columns: 1fr; }
+      .testi-grid    { grid-template-columns: 1fr; }
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+      .foot-grid     { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .feat-grid       { grid-template-columns: 1fr; }
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+      .foot-grid       { grid-template-columns: 1fr; }
+      .nav-links       { display: none; }
+      .hero-title      { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="brand_assets/WQ_Logo (blue).png" alt="WeQuit">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#stories">Success stories</a></li>
+        <li><a href="#" class="nav-cta">Get started free</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <!-- Left: copy -->
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Trusted by 500,000+ people worldwide
+        </div>
+        <h1 class="hero-title">
+          Quit smarter.<br>
+          Stay free,&nbsp;<span class="yellow-word">together.</span>
+        </h1>
+        <p class="hero-sub">WeQuit is the community-powered platform that gives you the tools, science-backed support, and accountability you need to quit smoking — and actually stay quit for good.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary btn-yellow">
+            Start for free
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
+          <a href="#how" class="btn-ghost">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+            See how it works
+          </a>
+        </div>
+        <div class="hero-social">
+          <div class="avatar-stack">
+            <img src="https://placehold.co/34x34/1B8DC7/FFFFFF?text=A" alt="">
+            <img src="https://placehold.co/34x34/0F5C85/FFFFFF?text=M" alt="">
+            <img src="https://placehold.co/34x34/FFCC08/333333?text=J" alt="">
+            <img src="https://placehold.co/34x34/29B6F6/FFFFFF?text=S" alt="">
+          </div>
+          <p class="social-text"><strong>4.9/5 stars</strong> · 48,000+ reviews</p>
+        </div>
+      </div>
+
+      <!-- Right: App mockup -->
+      <div class="hero-visual">
+        <div class="phone-wrap">
+
+          <!-- Floating chips -->
+          <div class="float-card fc1">
+            <div class="fc-icon" style="background:#EBF5FB;">🎉</div>
+            <div>
+              <div class="fc-title">Week 1 complete!</div>
+              <div class="fc-sub">You saved €84 this week</div>
+            </div>
+          </div>
+
+          <div class="phone-card">
+            <!-- App header -->
+            <div class="app-header">
+              <div>
+                <div class="app-greeting">Good morning,</div>
+                <div class="app-user">Sophie 👋</div>
+              </div>
+              <div class="app-avatar">S</div>
+            </div>
+
+            <!-- Progress ring -->
+            <div class="progress-section">
+              <div class="ring-wrap">
+                <svg width="110" height="110" viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="#EBF5FB" stroke-width="10"/>
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="#1B8DC7" stroke-width="10"
+                    stroke-dasharray="289" stroke-dashoffset="72" stroke-linecap="round"/>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-days">42</div>
+                  <div class="ring-label">days free</div>
+                </div>
+              </div>
+              <div class="prog-title">You're 75% to your goal! 🎯</div>
+              <div class="prog-sub">Keep going — you're doing amazing</div>
+            </div>
+
+            <!-- Mini stats -->
+            <div class="stats-row">
+              <div class="stat-mini">
+                <div class="stat-mini-val">€1,260</div>
+                <div class="stat-mini-lbl">Money saved</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-val">840</div>
+                <div class="stat-mini-lbl">Cigs avoided</div>
+              </div>
+            </div>
+
+            <!-- Milestone -->
+            <div class="milestone">
+              <div class="m-icon">🏆</div>
+              <div>
+                <div class="m-title">Next milestone: 50 days</div>
+                <div class="m-sub">8 more days — you've got this!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating chip 2 -->
+          <div class="float-card fc2">
+            <div class="fc-icon" style="background:#FFF9E0;">💪</div>
+            <div>
+              <div class="fc-title">Mark joined your group</div>
+              <div class="fc-sub">32 people cheering you on</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── STATS BAR ───────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stats-bar-inner">
+      <div class="fi"><div class="sbar-num">500K+</div><div class="sbar-lbl">People quit successfully</div></div>
+      <div class="fi d1"><div class="sbar-num">73%</div><div class="sbar-lbl">1-year success rate</div></div>
+      <div class="fi d2"><div class="sbar-num">€1,200</div><div class="sbar-lbl">Average annual savings</div></div>
+      <div class="fi d3"><div class="sbar-num">4.9★</div><div class="sbar-lbl">App store rating</div></div>
+    </div>
+  </div>
+
+  <!-- ── FEATURES ────────────────────────────────── -->
+  <section class="features-bg" id="features">
+    <div class="sec-inner">
+      <div class="feat-header">
+        <div>
+          <div class="sec-label">Why WeQuit works</div>
+          <h2 class="sec-title">Everything you need to quit — and stay quit</h2>
+        </div>
+        <p class="sec-sub">Most people fail not because of willpower, but because they try alone. WeQuit gives you science-backed tools and a community that genuinely cares.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card fi">
+          <div class="feat-icon">📊</div>
+          <div class="feat-title">Real-time progress tracking</div>
+          <div class="feat-desc">Watch your health improve hour by hour. Track money saved, cigarettes avoided, and every health milestone you unlock.</div>
+        </div>
+        <div class="feat-card fi d1">
+          <div class="feat-icon">🤝</div>
+          <div class="feat-title">Community accountability</div>
+          <div class="feat-desc">Join groups, find a quit buddy, share your journey. Peer support is proven to triple your long-term success rate.</div>
+        </div>
+        <div class="feat-card fi d2">
+          <div class="feat-icon">🧠</div>
+          <div class="feat-title">Craving management</div>
+          <div class="feat-desc">Evidence-based craving busters — breathing exercises, distraction tools, and crisis chat when you need it most.</div>
+        </div>
+        <div class="feat-card fi d3">
+          <div class="feat-icon">🏆</div>
+          <div class="feat-title">Milestone rewards</div>
+          <div class="feat-desc">Celebrate every win — from your first hour to your first year. Earn badges and see exactly how far you've come.</div>
+        </div>
+        <div class="feat-card fi d4">
+          <div class="feat-icon">💬</div>
+          <div class="feat-title">Expert support</div>
+          <div class="feat-desc">Connect with certified quit coaches and healthcare professionals who specialize in addiction cessation.</div>
+        </div>
+        <div class="feat-card fi">
+          <div class="feat-icon">📅</div>
+          <div class="feat-title">Personalised quit plan</div>
+          <div class="feat-desc">Your journey is unique. WeQuit builds a tailored plan based on your habits, triggers, and lifestyle goals.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ────────────────────────────── -->
+  <section id="how">
+    <div class="sec-inner">
+      <div class="how-grid">
+        <div>
+          <div class="sec-label">Simple to start</div>
+          <h2 class="sec-title">From first step<br>to free forever</h2>
+          <p class="sec-sub" style="margin-bottom:2.75rem;">Get started in under 3 minutes. No credit card, no commitment — just you and your goal.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Set your quit date</div>
+                <div class="step-desc">Tell us about your smoking habits and pick your quit date. We'll build your personalised plan instantly.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Join your community</div>
+                <div class="step-desc">Connect with others at the same stage. Find a quit buddy, join challenges, and share your milestones.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Track &amp; celebrate every win</div>
+                <div class="step-desc">Log progress, manage cravings in real time, and celebrate every milestone on your road to freedom.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Community feed card -->
+        <div class="fi">
+          <div class="community-card">
+            <div class="comm-head">Community feed</div>
+            <div class="feed">
+              <div class="feed-item">
+                <div class="feed-av" style="background:#1B8DC7;">A</div>
+                <div class="feed-body">
+                  <div class="feed-name">Anna K. <span class="streak-badge">🔥 87 days</span></div>
+                  <div class="feed-msg">Just hit my 3-month milestone! This community is everything. 💙</div>
+                  <div class="feed-react">❤️ 42 · 💬 8 replies</div>
+                </div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-av" style="background:#29B6F6;">M</div>
+                <div class="feed-body">
+                  <div class="feed-name">Marco V. <span class="streak-badge">🔥 14 days</span></div>
+                  <div class="feed-msg">Had a tough craving but used the breathing exercise — it actually worked!</div>
+                  <div class="feed-react">❤️ 28 · 💬 5 replies</div>
+                </div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-av" style="background:#FFCC08; color:#333;">J</div>
+                <div class="feed-body">
+                  <div class="feed-name">Julia R. <span class="streak-badge">🔥 365 days</span></div>
+                  <div class="feed-msg">ONE YEAR SMOKE-FREE 🎉 I saved €4,380! Thank you all for being here!</div>
+                  <div class="feed-react">❤️ 215 · 💬 67 replies</div>
+                </div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-av" style="background:#0F5C85;">S</div>
+                <div class="feed-body">
+                  <div class="feed-name">Sam P. <span class="streak-badge">🔥 3 days</span></div>
+                  <div class="feed-msg">Just downloaded the app yesterday. Nervous but ready. Any tips for week 1?</div>
+                  <div class="feed-react">❤️ 12 · 💬 18 replies</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ────────────────────────────── -->
+  <section class="testi-bg" id="stories">
+    <div class="sec-inner">
+      <div class="testi-head">
+        <div class="sec-label" style="justify-content:center;">Real success stories</div>
+        <h2 class="sec-title">People just like you quit with WeQuit</h2>
+        <p class="sec-sub">Thousands of real people have found freedom. Here's what they say.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card fi">
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"I tried quitting 6 times before WeQuit. The community support made all the difference — every time I wanted to give up, someone was there to talk me through it."</p>
+          <div class="testi-author">
+            <div class="auth-av" style="background:#1B8DC7;">E</div>
+            <div>
+              <div class="auth-name">Emma T.</div>
+              <div class="auth-detail">Smoke-free for 2 years · Amsterdam</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card feat fi d1">
+          <div class="feat-badge">Featured</div>
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"The progress tracker kept me going on the hardest days. Seeing that I'd saved €2,000 in just 6 months made it all worth it. WeQuit changed my life."</p>
+          <div class="testi-author">
+            <div class="auth-av" style="background:rgba(255,255,255,0.2);">R</div>
+            <div>
+              <div class="auth-name">Ravi M.</div>
+              <div class="auth-detail">Smoke-free for 18 months · Rotterdam</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card fi d2">
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"The craving tools are incredible. When things got really hard I jumped in the app and found what I needed instantly. 400 days in and I've never felt better."</p>
+          <div class="testi-author">
+            <div class="auth-av" style="background:#FFCC08; color:#333;">L</div>
+            <div>
+              <div class="auth-name">Lisa W.</div>
+              <div class="auth-detail">Smoke-free for 400 days · Utrecht</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ─────────────────────────────────────── -->
+  <section class="cta-section">
+    <div class="sec-inner cta-inner">
+      <h2 class="cta-title">Your quit journey<br>starts today.</h2>
+      <p class="cta-sub">Join over 500,000 people who chose to break free. Free to start, free to stay — we're with you every step of the way.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn-white">
+          Get started — it's free
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="#" class="btn-outline-w">Download the app</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────── -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><img src="brand_assets/WQ_Logo (white).png" alt="WeQuit"></div>
+        <p class="foot-tagline">Helping people break free from smoking through community, science, and support. Because quitting is better together.</p>
+      </div>
+      <div>
+        <div class="foot-col-title">Product</div>
+        <ul class="foot-links">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">How it works</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">For Teams</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title">Support</div>
+        <ul class="foot-links">
+          <li><a href="#">Help centre</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">Coaches</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title">Company</div>
+        <ul class="foot-links">
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WeQuit. All rights reserved.</span>
+      <div class="foot-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav shadow
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 24);
+    }, { passive: true });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fi').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
